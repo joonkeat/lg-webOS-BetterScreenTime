@@ -1,0 +1,14 @@
+{
+  "name": "better-screen-time",
+  "version": "1.8.0",
+  "private": true,
+  "description": "Brain breaks instead of a hard stop: a screen-time helper for rooted LG webOS 6 TVs",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/syntax.js && node test/questions.test.js && node test/daemon.test.js && node test/pin.test.js",
+    "package": "ares-package --no-minify app -o dist"
+  },
+  "devDependencies": {
+    "acorn": "^8.11.0"
+  }
+}

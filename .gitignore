@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.ipk
+test/shots/
+__pycache__/
+.DS_Store

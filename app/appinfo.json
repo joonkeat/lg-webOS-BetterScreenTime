@@ -1,0 +1,15 @@
+{
+  "id": "com.betterscreentime.tv",
+  "version": "1.8.0",
+  "vendor": "Better Screen time",
+  "type": "web",
+  "main": "index.html",
+  "title": "Better Screen time",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#12162b",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "handlesRelaunch": true,
+  "iconColor": "#12162b"
+}

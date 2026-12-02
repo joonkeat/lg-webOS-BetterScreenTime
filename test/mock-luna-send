@@ -1,0 +1,47 @@
+#!/usr/bin/env node
+// Fake luna-send for testing the daemon off-TV. State lives in $MOCK_DIR.
+'use strict';
+var fs = require('fs');
+var path = require('path');
+var DIR = process.env.MOCK_DIR || '/tmp/stmock';
+var args = process.argv.slice(2);
+var sub = args[0] === '-i';
+var uri = sub ? args[1] : args[args.length - 2];
+var params = JSON.parse((sub ? args[2] : args[args.length - 1]) || '{}');
+function rd(f, d) { try { return fs.readFileSync(path.join(DIR, f), 'utf8').trim(); } catch (e) { return d; } }
+function logCall(s) { fs.appendFileSync(path.join(DIR, 'calls.log'), s + '\n'); }
+function out(o) { process.stdout.write(JSON.stringify(o) + '\n'); }
+
+if (/getForegroundAppInfo/.test(uri)) {
+  if (!sub) { out({ appId: rd('fg', ''), returnValue: true }); process.exit(0); }
+  var last = null;
+  setInterval(function () { var fg = rd('fg', ''); if (fg !== last) { last = fg; out({ appId: fg, returnValue: true }); } }, 150);
+} else if (/getPowerState/.test(uri)) {
+  out({ state: rd('power', 'Active'), returnValue: true });
+  if (sub) setInterval(function () {}, 100000);
+} else if (/executeOneShot/.test(uri)) {
+  var frame = rd('frame', 'cartoon');
+  fs.copyFileSync(path.join(DIR, frame + '.png'), params.path);
+  out({ returnValue: params.format === 'PNG' });
+  if (params.format !== 'PNG') try { fs.unlinkSync(params.path); } catch (e) {}
+} else if (/time\/getSystemTime/.test(uri)) {
+  var off = parseInt(rd('tzoffset', '480'), 10), now = Date.now(), d = new Date(now + off * 60000);
+  out({ returnValue: true, utc: Math.floor(now / 1000), timezone: 'Etc/GMT-8',
+    localtime: { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours(), minute: d.getUTCMinutes(), second: d.getUTCSeconds() },
+    offset: rd('tzstyle', 'value') === 'value' ? { dst: 0, value: off } : undefined });
+} else if (/getActivePipelines/.test(uri)) {
+  out([{ id: '_mock1', appId: rd('fg', ''), type: 'media' }]);
+} else if (/com\.webos\.media\/(pause|play)/.test(uri)) {
+  logCall(uri.split('/').pop() + ' ' + params.mediaId); out({ returnValue: true });
+} else if (/applicationManager\/launch/.test(uri)) {
+  logCall('launch ' + params.id);
+  // "stuck" simulates the web app staying hidden in the background after a launch
+  if (!(params.id === 'com.betterscreentime.tv' && fs.existsSync(path.join(DIR, 'stuck')))) fs.writeFileSync(path.join(DIR, 'fg'), params.id);
+  out({ returnValue: true });
+} else if (/applicationManager\/closeByAppId/.test(uri)) {
+  logCall('close ' + params.id);
+  try { fs.unlinkSync(path.join(DIR, 'stuck')); } catch (e) {}
+  out({ returnValue: true });
+} else {
+  out({ returnValue: false, errorText: 'mock: unknown ' + uri });
+}
