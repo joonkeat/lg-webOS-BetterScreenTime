@@ -137,6 +137,16 @@ docs/screenshots/
 
 Bug reports and pull requests are welcome, especially new kinds of question. Each one is a small generator in `app/js/q/` and `test/questions.test.js` checks it automatically. Reports of which TV models it does or doesn't work on are also very useful. If something goes wrong on your TV, the **Logs** tab on the phone page and `scripts/diag.sh` usually show why.
 
+## Support
+
+<p align="center">
+  If Better Screen time made screen time a little calmer in your home, you can buy me a coffee. It's never expected, but always appreciated.
+</p>
+
+<p align="center">
+  <a href="https://www.buymeacoffee.com/joonkeat"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=joonkeat&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="48"></a>
+</p>
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). Bundled third-party code (a JPEG decoder, a QR code generator and Lucide icons) keeps its own licence; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
