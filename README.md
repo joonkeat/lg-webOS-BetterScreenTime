@@ -139,12 +139,10 @@ Bug reports and pull requests are welcome, especially new kinds of question. Eac
 
 ## Support
 
-<p align="center">
   If Better Screen time made screen time a little calmer in your home, you can buy me a coffee. It's never expected, but always appreciated.
-</p>
 
 <p align="center">
-  <a href="https://www.buymeacoffee.com/joonkeat"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=joonkeat&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="48"></a>
+  <a href="https://www.buymeacoffee.com/joonkeat"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=joonkeat&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" /></a>
 </p>
 
 ## Licence
